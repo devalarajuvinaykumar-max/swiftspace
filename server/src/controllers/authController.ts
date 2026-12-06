@@ -10,7 +10,7 @@ const REFRESH_COOKIE_NAME = 'swiftspace_refresh_token';
 
 const signAccessToken = (user: IUser): string => {
   const payload: AuthUserPayload = {
-    userId: user._id.toString(),
+    userId: String(user._id),
     role: user.role,
     email: user.email,
   };
@@ -21,7 +21,7 @@ const signAccessToken = (user: IUser): string => {
 
 const signRefreshToken = (user: IUser): string => {
   const payload: AuthUserPayload = {
-    userId: user._id.toString(),
+    userId: String(user._id),
     role: user.role,
     email: user.email,
   };
